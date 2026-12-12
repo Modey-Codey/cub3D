@@ -39,7 +39,7 @@
 # define EAST 3
 
 // CONFIG
-typedef	struct	s_config
+typedef struct s_config
 {
 	char	*north_texture;
 	char	*south_texture;
@@ -58,7 +58,7 @@ typedef	struct	s_config
 }	t_config;
 
 // MAP
-typedef	struct s_map
+typedef struct s_map
 {
 	char	**grid;
 	int		width;
@@ -66,7 +66,7 @@ typedef	struct s_map
 }	t_map;
 
 // PLAYER
-typedef	struct s_player
+typedef struct s_player
 {
 	double	x;
 	double	y;
@@ -84,7 +84,7 @@ typedef	struct s_player
 }	t_player;
 
 // IMAGE
-typedef	struct s_image
+typedef struct s_image
 {
 	void	*img;
 	char	*addr;
@@ -95,7 +95,7 @@ typedef	struct s_image
 }	t_image;
 
 // TEXTURE
-typedef	struct s_texture
+typedef struct s_texture
 {
 	void	*img;
 	char	*addr;
@@ -109,7 +109,7 @@ typedef	struct s_texture
 }	t_texture;
 
 // RAY
-typedef	struct s_ray
+typedef struct s_ray
 {
 	double	camera_x;
 	double	camera_y;
@@ -145,7 +145,7 @@ typedef	struct s_ray
 }	t_ray;
 
 // KEYS
-typedef	struct s_keys
+typedef struct s_keys
 {
 	int	w;
 	int	a;
@@ -156,7 +156,7 @@ typedef	struct s_keys
 }	t_keys;
 
 // TIME
-typedef	struct s_time
+typedef struct s_time
 {
 	double	old_time;
 	double	current_time;
