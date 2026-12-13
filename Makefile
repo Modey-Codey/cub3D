@@ -13,8 +13,8 @@ MLX_LIB = $(MLX_BUILD)/libmlx42.a
 MLXFLAGS = -I$(MLX_DIR)/include -L$(MLX_BUILD) \
            -lmlx42 -lglfw -lm -ldl -pthread
 
-INCLUDES = -Iincludes 
-           -I$(LIBFT_DIR) 
+INCLUDES = -Iincludes \
+           -I$(LIBFT_DIR) \
            -I$(MLX_DIR)/include
 
 OBJ_DIR = obj
@@ -51,7 +51,8 @@ $(MLX_LIB):
 	cmake -B $(MLX_BUILD) $(MLX_DIR)
 	cmake --build $(MLX_BUILD) -j --target mlx42
 
-%.o: %.c
+$(OBJ_DIR)/%.o: %.c
+	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
