@@ -1,13 +1,13 @@
 #include "cub3d.h"
 
-int	main(int argc, char **argv)
+int	main()
 {
 	t_game	game;
 
-	(void)argc;
-	(void)argv;
 	ft_bzero(&game, sizeof(t_game));
-
-	error_exit(&game, "This is a test error");
+	if (!init_mlx(&game))
+		return (1);
+	mlx_loop(game.mlx);
+	cleanup(&game);
 	return (0);
 }
