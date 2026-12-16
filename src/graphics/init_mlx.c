@@ -10,5 +10,7 @@ int	init_mlx(t_game *game)
 		error_exit(game, "Failed to creat image");
 	if (mlx_image_to_window(game->mlx, game->img, 0, 0) < 0)
 		error_exit(game, "Failed to display image");
+	mlx_key_hook(game->mlx, key_press, game);
+	mlx_close_hook(game->mlx, close_window, game);
 	return (1);
 }

@@ -21,6 +21,7 @@ OBJ_DIR = obj
 
 SRCS = src/main.c \
 	src/graphics/init_mlx.c \
+	src/graphics/hook.c \
 	src/graphics/load_texture.c \
 	src/graphics/pixel.c \
 	src/graphics/render.c \
