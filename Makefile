@@ -58,6 +58,7 @@ $(OBJ_DIR)/%.o: %.c
 
 clean:
 	rm -f $(OBJS)
+	rm -rf $(OBJ_DIR)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
