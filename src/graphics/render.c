@@ -1,6 +1,6 @@
 #include "cub3d.h"
 
-void	render(t_game *game)
+static void	render_background(t_game *game)
 {
 	int	x;
 	int	y;
@@ -11,13 +11,18 @@ void	render(t_game *game)
 		x = 0;
 		while (x < SCREEN_WIDTH)
 		{
-			if (x < SCREEN_WIDTH / 2)
-				my_mlx_pixel_put(game->img, x, y, 0xFF0000FF);
+			if (y < SCREEN_HEIGHT / 2)
+				my_mlx_pixel_put(game->img, x, y, game->config.ceiling_color);
 			else
-				my_mlx_pixel_put(game->img, x, y, 0x0000FFFF);
+				my_mlx_pixel_put(game->img, x, y, game->config.floor_color);
 			x++;
 		}
 		y++;
 	}
 }
-// test pixel.c
+
+void	render(t_game *game)
+{
+	render_background(game);
+	raycast(game);
+}
