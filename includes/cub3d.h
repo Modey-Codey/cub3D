@@ -96,10 +96,10 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	double	wall_x;
-	double	tex_x;
+	int		tex_x;
+	int		tex_y;
 	double	tex_pos;
 	double	tex_step;
-	int		tex_y;
 }	t_ray;
 
 // KEYS
