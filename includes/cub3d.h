@@ -165,6 +165,7 @@ void		rotate_player(t_game *game);
 void		key_press(mlx_key_data_t keydata, void *param);
 void		key_release(mlx_key_data_t keydata, void *param);
 void		close_window(void *param);
+void		game_loop(void *param);
 
 // UTILS
 void		error_exit(t_game *game, char *message);

@@ -58,22 +58,23 @@ static void	draw_wall(t_game *game, int x, t_texture *texture)
 {
 	t_ray	*ray;
 	int		y;
-	int		draw_end;
 
 	ray = &game->ray;
 	y = ray->draw_start;
-	draw_end = ray->draw_end;
 	if (y < 0)
+	{
+		ray->tex_pos += -y * ray->tex_step;
 		y = 0;
-	if (draw_end > SCREEN_HEIGHT)
-		draw_end = SCREEN_HEIGHT;
-	while (y < draw_end)
+	}
+	if (ray->draw_end > SCREEN_HEIGHT)
+		ray->draw_end = SCREEN_HEIGHT;
+	while (y < ray->draw_end)
 	{
 		ray->tex_y = (int)ray->tex_pos;
 		if (ray->tex_y < 0)
 			ray->tex_y = 0;
-		if (ray->tex_y >= (int)texture->texture->height)
-			ray->tex_y = texture->texture->height - 1;
+		else if (ray->tex_y >= (int)texture->texture->height)
+			ray->tex_y = (int)texture->texture->height - 1;
 		my_mlx_pixel_put(game->img, x, y,
 			get_texture_pixel(texture, ray->tex_x, ray->tex_y));
 		ray->tex_pos += ray->tex_step;

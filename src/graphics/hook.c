@@ -55,3 +55,12 @@ void	close_window(void *param)
 	game = (t_game *)param;
 	mlx_close_window(game->mlx);
 }
+
+void	game_loop(void *param)
+{
+	t_game	*game;
+
+	game = (t_game *)param;
+	move_player(game);
+	render(game);
+}
