@@ -61,6 +61,7 @@ void	game_loop(void *param)
 	t_game	*game;
 
 	game = (t_game *)param;
+	rotate_player(game);
 	move_player(game);
 	render(game);
 }

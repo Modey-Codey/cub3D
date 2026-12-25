@@ -61,7 +61,7 @@ void	move_player(t_game *game)
 	if (speed <= 0)
 		speed = MOVE_SPEED;
 	move_x_value = game->player.dir_x * (game->keys.w - game->keys.s)
-		+ game->player.dir_y * (game->keys.a - game->keys.d);
+		- game->player.dir_y * (game->keys.d - game->keys.a);
 	move_y_value = game->player.dir_y * (game->keys.w - game->keys.s)
 		+ game->player.dir_x * (game->keys.d - game->keys.a);
 	length = sqrt(move_x_value * move_x_value
