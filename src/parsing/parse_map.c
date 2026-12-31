@@ -2,17 +2,17 @@
 
 void    set_texture_color(t_game *game, char *data)
 {
-    if (strncmp(data, 'NO', 2) == 0)
+    if (strncmp(data, "NO", 2) == 0)
         game->config.north_texture = data;
-	if (strncmp(data, 'SO', 2) == 0)
+    if (strncmp(data, "SO", 2) == 0)
         game->config.south_texture = data;
-    if (strncmp(data, 'WE', 2) == 0)
-	    game->config.west_texture = data;
-	if (strncmp(data, 'EA', 2) == 0)
+    if (strncmp(data, "WE", 2) == 0)
+        game->config.west_texture = data;
+    if (strncmp(data, "EA", 2) == 0)
         game->config.east_texture = data;
-	if (data[0] == 'F') 
+    if (data[0] == 'F')
         game->config.floor_color = set_color(data);
-	if (data[0] == 'C')
+    if (data[0] == 'C')
         game->config.ceiling_color = set_color(data);
 }
 
