@@ -24,9 +24,10 @@ The program reads a `.cub` scene file, validates its configuration and map, load
 ### Requirements
 
 - A C compiler (such as `cc` or `gcc`).
-- `make`.
-- MiniLibX and its required system dependencies.
+- `make`, `cmake`.
+- MiniLibX and its required system dependencies such as `libglfw3-dev`.
 - The math library.
+- Give execution permission to MLX42 files `cub3D/MLX42/tools/compile_shader.sh: Permission denied` => `chmod +x MLX42/tools/compile_shader.sh`
 
 MiniLibX installation requirements vary depending on the operating system. Install the version and dependencies required by your 42 environment before building the project.
 
