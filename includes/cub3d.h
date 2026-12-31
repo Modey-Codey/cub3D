@@ -139,10 +139,12 @@ typedef struct s_game
 }	t_game;
 
 // PARSING
-int			parse_file(t_game *game, char *filename);
+int			init_map(t_game *game, char *filename);
+int			parse_file(char *filename);
 int			parse_texture(t_game *game, char **line);
 int			parse_color(t_game *game, char **line);
-int			parse_map(t_game *game, char *filename);
+uint32_t    set_color(char *data);
+int			parse_map(t_game *game, int fd);
 int			validate_map(t_game *game);
 
 // RAYCASTING
