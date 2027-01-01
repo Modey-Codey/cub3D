@@ -1,10 +1,14 @@
 NAME = cub3D
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror 
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
+
+GNL_DIR = get_next_line
+GNL_SRCS = $(GNL_DIR)/get_next_line.c \
+           $(GNL_DIR)/get_next_line_utils.c
 
 MLX_DIR = MLX42
 MLX_BUILD = $(MLX_DIR)/build
@@ -15,6 +19,7 @@ MLXFLAGS = -I$(MLX_DIR)/include -L$(MLX_BUILD) \
 
 INCLUDES = -Iincludes \
            -I$(LIBFT_DIR) \
+		   -I$(GNL_DIR) \
            -I$(MLX_DIR)/include
 
 OBJ_DIR = obj
@@ -37,6 +42,7 @@ SRCS = src/main.c \
 	src/raycasting/render_wall.c \
 	src/utils/cleanup.c \
 	src/utils/error.c \
+	$(GNL_SRCS) 
 
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 

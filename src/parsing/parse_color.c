@@ -1,32 +1,12 @@
 #include "cub3d.h"
 
-// int is_texture_color_set(t_game *game)
-// {
-//     //  if (strncmp(data, 'NO', 2) == 0)
-//     //     game->config.north_texture = data;
-// 	// if (strncmp(data, 'SO', 2) == 0)
-//     //     game->config.south_texture = data;
-//     // if (strncmp(data, 'WE', 2) == 0)
-// 	//     game->config.west_texture = data;
-// 	// if (strncmp(data, 'EA', 2) == 0)
-//     //     game->config.east_texture = data;
-// 	// if (data[0] == 'F') 
-//     //     game->config.floor_color = set_color(data);
-// 	// if (data[0] == 'C')
-//     //     game->config.ceiling_color = set_color(data);
-//     return (game->config.north_texture || game->config.south_texture
-//             || game->config.west_texture || game->config.east_texture
-//             || );
-// }
-
-
-// Formular from mlx42 color guide
+// Formula from mlx42 color guide
 uint32_t    rgb_to_hex(int r, int g, int b)
 {
     return ((r << 24) | (g << 16) | (b << 8) | 255);
 }
 
-uint32_t    set_color(char *data)
+uint32_t    convert_color(char *data)
 {
     int r;
     int g;
@@ -52,4 +32,46 @@ uint32_t    set_color(char *data)
         i++;
     }
     return (rgb_to_hex(r, g, b));
+}
+
+void set_color(t_game *game, char *line, int *f_set, int *c_set)
+{
+    if (line[0] == 'F')
+    {
+        if (*f_set == 1)
+            return ;
+        game->config.floor_color = convert_color(line);
+        *f_set = 1;
+    }
+    else if (line[0] == 'C')
+    {
+        if (*c_set == 1)
+            return ;
+        game->config.ceiling_color = convert_color(line);
+        *c_set = 1;
+    }
+}
+
+int parse_color(t_game *game, int fd)
+{
+    int     f_set;
+    int     c_set;
+    char    *line;
+
+    f_set = 0;
+    c_set = 0;
+    line = get_next_line(fd);
+    if (!line)
+        return (1);
+    while (line != NULL)
+    {
+        if (f_set == 1 && c_set == 1)
+            break ;
+        set_color(game, line, &f_set, &c_set);
+        free(line);
+        line = get_next_line(fd);
+    }
+    if (!c_set || !f_set)
+        return (1);
+    return (0);
 }

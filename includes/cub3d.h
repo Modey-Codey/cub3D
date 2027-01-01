@@ -14,6 +14,7 @@
 
 # include "../libft/libft.h"
 # include "../MLX42/include/MLX42/MLX42.h"
+# include "../get_next_line/get_next_line.h"
 
 // MACROS
 # define SCREEN_WIDTH 1280
@@ -141,10 +142,10 @@ typedef struct s_game
 // PARSING
 int			init_map(t_game *game, char *filename);
 int			parse_file(char *filename);
-int			parse_texture(t_game *game, char **line);
-int			parse_color(t_game *game, char **line);
-uint32_t    set_color(char *data);
-int			parse_map(t_game *game, int fd);
+int			parse_texture(t_game *game, int fd);
+int			parse_color(t_game *game, int fd);
+void		set_color(t_game *game, char *line, int *f_set, int *c_set);
+int			parse_map(t_game *game, int fd, char *filename);
 int			validate_map(t_game *game);
 
 // RAYCASTING
@@ -172,5 +173,8 @@ void		game_loop(void *param);
 // UTILS
 void		error_exit(t_game *game, char *message);
 void		cleanup(t_game *game);
+int			close_fd_return_exit(int fd, int exit_code);
+int			is_whitespace(char c);
+int			is_empty_line(char *line);
 
 #endif
