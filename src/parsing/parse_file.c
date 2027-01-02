@@ -31,10 +31,9 @@ int    init_map(t_game *game, char *filename)
         return (close_fd_return_exit(fd, 1));
     if (parse_color(game, fd) != 0)
         return (close_fd_return_exit(fd, 1));
-    // if (parse_map(game, fd, filename) != 0)
-    //     return (close_fd_return_exit(fd, 1));
+    if (parse_map(game, fd, filename) != 0)
+        return (close_fd_return_exit(fd, 1));
     // validate map: validate()
     
-    close(fd);
     return (0);
 }

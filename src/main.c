@@ -38,7 +38,7 @@ int	main(int argc, char *argv[])
 	// game.map.grid[19] = ft_strdup("100000000000000000000001");
 	// game.map.grid[20] = ft_strdup("111111111111111111111111");
 	if (init_map(&game, argv[1]) != 0)
-		return (1); // To do next: safely exit by checking more condiitons
+		return (1);
 	game.player.x = 3.5;
 	game.player.y = 3.5;
 	game.player.dir_x = 0.0;

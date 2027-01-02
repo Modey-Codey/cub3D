@@ -1,14 +1,6 @@
 #include "cub3d.h"
 
 
-void    set_map(t_game *game, char *line, int ind)
-{
-    game->map.grid[ind] = ft_strdup(line);
-    if (ft_strlen(line) > (size_t)game->map.width)
-        game->map.width = ft_strlen(line);
-    game->map.height = game->map.height + 1;
-}
-
 int is_not_map(char *line)
 {
     int i;
@@ -30,23 +22,29 @@ int is_not_map(char *line)
             || (line[0] == 'F') || (line[0] == 'C'));
 }
 
-int set_map_height(char *filename, t_game *game)
+void    set_map(t_game *game, char *line, int *ind)
 {
-    int     fd;
+    size_t  len;
+
+    if (is_empty_line(line) || is_not_map(line))
+        return ;
+    len = ft_strlen(line);
+    game->map.grid[*ind] = ft_strdup(line);
+    if (len - 1 > (size_t)game->map.width)
+        game->map.width = len - 1;
+    (*ind)++;
+}
+
+int set_map_height(int fd, t_game *game)
+{
     char    *line;
 
     game->map.height = 0;
-    fd = open(filename, O_RDONLY);
-    if (fd < 0)
-        return (-1);
     line = get_next_line(fd);
     while (line != NULL)
     {
         if (!is_empty_line(line) && !is_not_map(line))
-        {
-            printf("%s", line);
             game->map.height++;
-        }
         free(line);
         line = get_next_line(fd);
     }
@@ -56,24 +54,25 @@ int set_map_height(char *filename, t_game *game)
 
 int			parse_map(t_game *game, int fd, char *filename)
 {
+    int     n_fd;
     int     ind;
     char    *line;
 
-    line = get_next_line(fd);
-    if (!line)
-        return (1);
-    ind = 0;
-    if (set_map_height(filename, game) != 0)
-        return (1);
+    set_map_height(fd, game);
     game->map.grid = ft_calloc(game->map.height + 1, sizeof(char *));
-    while (line != NULL)
-    {   if (!is_not_map(line) && !is_empty_line(line))
-        {
-            set_map(game, line, ind);
-            ind++;
-        }
+    ind = 0;
+    n_fd = open(filename, O_RDONLY);
+    if (n_fd < 0)
+    {
+        error_exit(game, "Open");
+        return (1);
+    }
+    line = get_next_line(n_fd);
+    while (ind < game->map.height)
+    {
+        set_map(game, line, &ind);
         free(line);
-        line = get_next_line(fd);
+        line = get_next_line(n_fd);
     }
     return (0);
 }

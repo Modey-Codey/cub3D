@@ -8,14 +8,26 @@ int     is_all_textures_set(t_game *game)
 
 void    set_texture(t_game *game, char *data)
 {
+    size_t  len;
+    char *path;
+
+    path = data + 2;
+    while (is_whitespace(*path))
+        path++;
+    len = ft_strlen(path);
+    while (len > 0 && is_whitespace(path[len - 1]))
+    {
+        path[len - 1] = '\0';
+        len--;
+    }
     if (strncmp(data, "NO", 2) == 0)
-        game->config.north_texture = ft_strdup(data);
+        game->config.north_texture = ft_strdup(path);
     if (strncmp(data, "SO", 2) == 0)
-        game->config.south_texture = ft_strdup(data);
+        game->config.south_texture = ft_strdup(path);
     if (strncmp(data, "WE", 2) == 0)
-        game->config.west_texture = ft_strdup(data);
+        game->config.west_texture = ft_strdup(path);
     if (strncmp(data, "EA", 2) == 0)
-        game->config.east_texture = ft_strdup(data);
+        game->config.east_texture = ft_strdup(path);
 }
 
 int			parse_texture(t_game *game, int fd)
